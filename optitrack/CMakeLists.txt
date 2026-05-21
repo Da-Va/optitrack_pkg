@@ -66,11 +66,16 @@ ament_target_dependencies(${library_name} ${dependencies})
 
 add_executable(publisher_main src/optitrack_node.cpp)
 target_link_libraries(publisher_main ${library_name} etl::etl)
-
 ament_target_dependencies(publisher_main ${dependencies})
 
+add_executable(multi_body_node src/multi_body_node.cpp)
+ament_target_dependencies(multi_body_node ${dependencies})
+target_link_libraries(multi_body_node ${library_name})
 
-install(TARGETS publisher_main ${library_name}
+install(TARGETS
+  publisher_main
+  multi_body_node
+  ${library_name}
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION lib/${PROJECT_NAME}
